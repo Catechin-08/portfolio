@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Tomoya Kamiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #FAFAF8;
+      --surface: #F4F3EF;
+      --ink: #1A1916;
+      --ink-muted: #6B6A65;
+      --ink-faint: #B8B7B2;
+      --accent: #2D4A3E;
+      --accent-warm: #C4956A;
+      --border: rgba(26, 25, 22, 0.10);
+      --serif: 'Cormorant Garamond', 'Noto Serif JP', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ════════════════════════════
+     NAV
+  ════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 4rem;
+      background: rgba(250, 250, 248, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ════════════════════════════
+     HERO
+  ════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .hero-bg-c1 {
+      width: 700px;
+      height: 700px;
+      top: -200px;
+      right: -200px;
+    }
+
+    .hero-bg-c2 {
+      width: 400px;
+      height: 400px;
+      top: 50px;
+      right: 80px;
+      border-color: rgba(45, 74, 62, 0.08);
+    }
+
+    .hero-bg-dots {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 45%;
+      height: 100%;
+      background-image: radial-gradient(circle, rgba(26, 25, 22, 0.10) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 60% 80% at 80% 40%, black, transparent);
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-heading {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .hero-heading em {
+      font-style: italic;
+      color: var(--accent-warm);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 42ch;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.875rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #1e3329;
+      transform: translateY(-1px);
+    }
+
+    .btn-text {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink-faint);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-text:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* ════════════════════════════
+     ABOUT
+  ════════════════════════════ */
+    .about {
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .about-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--accent-warm);
+    }
+
+    .about-body {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+    }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tool-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: white;
+    }
+
+    /* ════════════════════════════
+     WORKS  ← Pattern B エディトリアルリスト
+             色だけ Pattern A に差し替え
+  ════════════════════════════ */
+    .works {
+      padding: 7rem 4rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .works-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .works-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4rem;
+    }
+
+    .works-sec-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding-top: 0.4rem;
+    }
+
+    .works-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .works-heading em {
+      font-style: italic;
+      color: var(--accent-warm);
+    }
+
+    /* Filter tabs (A スタイル) */
+    .filter-tabs {
+      display: flex;
+      gap: 0.25rem;
+      padding-top: 0.4rem;
+    }
+
+    .filter-tab {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tab.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .filter-tab:hover:not(.active) {
+      background: white;
+      color: var(--ink);
+    }
+
+    /* Editorial list */
+    .work-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 64px 1fr 200px 100px;
+      gap: 2rem;
+      align-items: center;
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s, padding 0.2s, margin 0.2s;
+    }
+
+    .work-item:hover {
+      background: white;
+      margin: 0 -4rem;
+      padding: 2.25rem 4rem;
+    }
+
+    .work-item:hover .work-arrow {
+      color: var(--accent);
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .work-item:hover .work-arrow-text {
+      max-width: 80px;
+      opacity: 1;
+    }
+
+    .work-item:hover .work-arrow-icon {
+      transform: translateX(3px);
+    }
+
+    .work-num {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-faint);
+    }
+
+    .work-content {}
+
+    .work-tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .work-tool-badge::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .work-tool-badge.warm {
+      color: var(--accent-warm);
+    }
+
+    .work-tool-badge.warm::before {
+      background: var(--accent-warm);
+    }
+
+    .work-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .work-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-top: 0.3rem;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .work-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: transparent;
+    }
+
+    .work-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      text-align: right;
+      opacity: 0.5;
+      transform: translateX(-6px);
+      transition: color 0.3s, opacity 0.3s, transform 0.3s;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .work-arrow-text {
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-width 0.35s ease, opacity 0.3s ease;
+      display: inline-block;
+    }
+
+    .work-arrow-icon {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════
+     PROCESS
+  ════════════════════════════ */
+    .process {
+      padding: 8rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 3rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      border-top: 1px solid var(--border);
+      padding-top: 3rem;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--ink-faint);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+
+    /* ════════════════════════════
+     SERVICES
+  ════════════════════════════ */
+    .services {
+      padding: 7rem 4rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .services-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 300;
+    }
+
+    .services-heading em {
+      font-style: italic;
+      color: var(--accent-warm);
+    }
+
+    .services-sub {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 30ch;
+      text-align: right;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      background: white;
+      transition: background 0.2s;
+    }
+
+    .service-card:last-child {
+      border-right: none;
+    }
+
+    .service-card:hover {
+      background: var(--bg);
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+    }
+
+    .service-name {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-price {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ════════════════════════════
+     CONTACT
+  ════════════════════════════ */
+    .contact {
+      padding: 10rem 4rem;
+      background: var(--accent);
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif);
+      font-size: 18vw;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.05);
+      white-space: nowrap;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-heading {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      color: var(--accent-warm);
+    }
+
+    .contact-sub {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 3rem;
+    }
+
+    .btn-outline-white {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: white;
+    }
+
+    /* ════════════════════════════
+     FOOTER
+  ════════════════════════════ */
+    footer {
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+    }
+
+    /* ════════════════════════════
+     ANIMATIONS
+  ════════════════════════════ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fade-in.d1 {
+      transition-delay: 0.1s;
+    }
+
+    .fade-in.d2 {
+      transition-delay: 0.2s;
+    }
+
+    .fade-in.d3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ════════════════════════════
+     HAMBURGER (SP 用)
+  ════════════════════════════ */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--ink);
+      transition: all 0.3s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(250, 250, 248, 0.97);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+    }
+
+    .nav-drawer a {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-drawer a:hover {
+      color: var(--accent);
+    }
+
+    .nav-drawer .drawer-cta {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+
+    /* ════════════════════════════
+     TABLET  (〜 1024px)
+  ════════════════════════════ */
+    @media (max-width: 1024px) {
+      nav {
+        padding: 1.25rem 2rem;
+      }
+
+      .nav-links {
+        gap: 1.5rem;
+      }
+
+      .hero-text {
+        padding: 5rem 2rem;
+      }
+
+      .about {
+        padding: 5rem 2rem;
+        gap: 3rem;
+      }
+
+      .works {
+        padding: 5rem 2rem;
+      }
+
+      .work-item {
+        grid-template-columns: 48px 1fr 160px 80px;
+        gap: 1.25rem;
+      }
+
+      .work-item:hover {
+        margin: 0 -2rem;
+        padding: 2.25rem 2rem;
+      }
+
+      .work-preview {
+        right: 2rem;
+      }
+
+      .process {
+        padding: 5rem 2rem;
+      }
+
+      .services {
+        padding: 5rem 2rem;
+      }
+
+      .contact {
+        padding: 7rem 2rem;
+      }
+
+      footer {
+        padding: 2rem;
+      }
+    }
+
+    /* ════════════════════════════
+     SP  (〜 768px)
+  ════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* Nav */
+      nav {
+        padding: 1.1rem 1.5rem;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100svh;
+        align-items: flex-end;
+        padding-bottom: 3rem;
+      }
+
+      .hero-bg-c1 {
+        width: 380px;
+        height: 380px;
+        top: -80px;
+        right: -120px;
+      }
+
+      .hero-bg-c2 {
+        width: 220px;
+        height: 220px;
+        top: 40px;
+        right: 20px;
+      }
+
+      .hero-bg-dots {
+        width: 70%;
+      }
+
+      .hero-text {
+        padding: 2rem 1.5rem;
+        max-width: 100%;
+      }
+
+      .hero-heading {
+        font-size: clamp(3rem, 12vw, 4.5rem);
+      }
+
+      .hero-desc {
+        font-size: 0.95rem;
+        max-width: 100%;
+      }
+
+      .btn-primary {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.75rem;
+      }
+
+      /* About */
+      .about {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 4rem 1.5rem;
+      }
+
+      .about-heading {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+      }
+
+      /* Works */
+      .works {
+        padding: 4rem 1.5rem;
+      }
+
+      .works-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .works-heading {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+
+      .filter-tabs {
+        flex-wrap: wrap;
+      }
+
+      .work-item {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+        padding: 1.5rem 0;
+      }
+
+      .work-item:hover {
+        margin: 0;
+        padding: 1.5rem 0;
+        background: transparent;
+      }
+
+      .work-num {
+        display: none;
+      }
+
+      .work-tags {
+        display: none;
+      }
+
+      .work-arrow {
+        text-align: left;
+      }
+
+      .work-preview {
+        display: none;
+      }
+
+      .work-title {
+        font-size: 1.3rem;
+      }
+
+      /* Process */
+      .process {
+        padding: 4rem 1.5rem;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      /* Services */
+      .services {
+        padding: 4rem 1.5rem;
+      }
+
+      .services-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .services-sub {
+        text-align: left;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .service-card:last-child {
+        border-bottom: none;
+      }
+
+      /* Contact */
+      .contact {
+        padding: 6rem 1.5rem;
+      }
+
+      /* Footer */
+      footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 1.75rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════ NAV ════ -->
+  <nav>
+    <a href="#" class="nav-logo">Tomoya Kamiya</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Contact</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ════ SP DRAWER ════ -->
+  <div class="nav-drawer" id="drawer">
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#works" class="drawer-link">Works</a>
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#contact" class="drawer-cta">Contact</a>
+  </div>
+
+  <!-- ════ HERO ════ -->
+  <section class="hero">
+    <div class="hero-bg-circle hero-bg-c1"></div>
+    <div class="hero-bg-circle hero-bg-c2"></div>
+    <div class="hero-bg-dots"></div>
+    <div class="hero-text">
+      <p class="hero-eyebrow">No-Code × AI Developer</p>
+      <h1 class="hero-heading">
+        Ideas<br>
+        made <em>real</em><br>
+        with AI & No-code
+      </h1>
+      <p class="hero-desc">Bubble・Claude・Gemini を組み合わせて、アイデアを素早くプロダクトに変えます。</p>
+      <div class="hero-cta">
+        <a href="#works" class="btn-primary">作品を見る</a>
+        <a href="#contact" class="btn-text">相談する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ABOUT (Pattern A) ════ -->
+  <section class="about" id="about">
+    <div>
+      <p class="about-label">About</p>
+    </div>
+    <div class="fade-in">
+      <h2 class="about-heading">AIと No-codeで<br><em>速く、確かに</em></h2>
+      <p class="about-body">
+        「作りたいものがあるけれど、開発コストが高い」という課題をNo-codeとAIで解決します。Bubble でプロダクトの骨格を組み、Claude / Gemini API
+        で知的な機能を追加。アイデアから動くプロダクトまで、最短ルートで届けます。
+      </p>
+      <div class="tools-grid">
+        <span class="tool-tag">Bubble</span>
+        <span class="tool-tag">Claude API</span>
+        <span class="tool-tag">Google AI Studio</span>
+        <span class="tool-tag">Gemini</span>
+        <span class="tool-tag">Zapier</span>
+        <span class="tool-tag">Airtable</span>
+        <span class="tool-tag">Make</span>
+        <span class="tool-tag">Notion API</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ WORKS (Pattern B エディトリアルリスト × Pattern A 色) ════ -->
+  <section class="works" id="works">
+    <div class="works-inner">
+      <div class="works-header fade-in">
+        <div>
+          <p class="works-sec-num">Selected Works</p>
+          <h2 class="works-heading">Recent<br><em>Projects</em></h2>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterWorks('all',this)">All</button>
+          <button class="filter-tab" onclick="filterWorks('bubble',this)">Bubble</button>
+          <button class="filter-tab" onclick="filterWorks('ai',this)">AI</button>
+        </div>
+      </div>
+
+      <div class="work-list">
+
+        <div class="work-item fade-in" data-tool="bubble">
+          <span class="work-num">01</span>
+          <div class="work-content">
+            <p class="work-tool-badge">Bubble</p>
+            <h3 class="work-title">受発注管理アプリ</h3>
+            <p class="work-desc">中小サロン向け SaaS。LINE 通知 & カレンダー同期で管理工数を月 30h 削減</p>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">SaaS</span>
+            <span class="work-tag">Bubble</span>
+            <span class="work-tag">LINE API</span>
+          </div>
+          <a href="https://copied-sample.bubbleapps.io/version-test/product_list?debug_mode=true" target="_blank" class="work-arrow">
+            <span class="work-arrow-text">View</span>
+            <span class="work-arrow-icon">→</span>
+          </a>
+        </div>
+
+        <div class="work-item fade-in d1" data-tool="ai">
+          <span class="work-num">02</span>
+          <div class="work-content">
+            <p class="work-tool-badge warm">Claude API</p>
+            <h3 class="work-title">AI 議事録 & タスク抽出ツール</h3>
+            <p class="work-desc">会議音声 → 議事録 → Notion タスク自動生成。会議後の作業をゼロへ</p>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">AI</span>
+            <span class="work-tag">Claude</span>
+            <span class="work-tag">Notion</span>
+          </div>
+          <a href="https://ai.studio/apps/0bb0641b-11bf-4e50-af4a-2e569bc4099a?fullscreenApplet=true" target="_blank" class="work-arrow">
+            <span class="work-arrow-text">View</span>
+            <span class="work-arrow-icon">→</span>
+          </a>
+        </div>
+
+        <div class="work-item fade-in d2" data-tool="bubble">
+          <span class="work-num">03</span>
+          <div class="work-content">
+            <p class="work-tool-badge">Bubble</p>
+            <h3 class="work-title">EC 在庫・売上ダッシュボード</h3>
+            <p class="work-desc">複数モールのデータをリアルタイム集計。欠品アラートで販売機会損失を防止</p>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">EC</span>
+            <span class="work-tag">Dashboard</span>
+            <span class="work-tag">Bubble</span>
+          </div>
+          <a href="#" class="work-arrow">
+            <span class="work-arrow-text">View</span>
+            <span class="work-arrow-icon">→</span>
+          </a>
+        </div>
+
+        <div class="work-item fade-in" data-tool="ai">
+          <span class="work-num">04</span>
+          <div class="work-content">
+            <p class="work-tool-badge warm">Gemini API</p>
+            <h3 class="work-title">商品説明 AI ライター</h3>
+            <p class="work-desc">SKU 情報入力 → EC 商品文を一括生成。月 200 件の原稿作業を自動化</p>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">AI</span>
+            <span class="work-tag">Gemini</span>
+            <span class="work-tag">EC</span>
+          </div>
+          <a href="#" class="work-arrow">
+            <span class="work-arrow-text">View</span>
+            <span class="work-arrow-icon">→</span>
+          </a>
+        </div>
+
+        <div class="work-item fade-in d1" data-tool="bubble">
+          <span class="work-num">05</span>
+          <div class="work-content">
+            <p class="work-tool-badge">Bubble</p>
+            <h3 class="work-title">社内申請ワークフロー</h3>
+            <p class="work-desc">稟議・経費申請をデジタル化。承認フローと Slack 通知を完全自動化</p>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">Workflow</span>
+            <span class="work-tag">Bubble</span>
+            <span class="work-tag">Slack</span>
+          </div>
+          <a href="#" class="work-arrow">
+            <span class="work-arrow-text">View</span>
+            <span class="work-arrow-icon">→</span>
+          </a>
+        </div>
+
+      </div><!-- /work-list -->
+    </div><!-- /works-inner -->
+  </section>
+
+  <!-- ════ PROCESS ════ -->
+  <section class="process">
+    <p class="process-label">How it works</p>
+    <div class="process-steps">
+      <div class="fade-in">
+        <p class="step-num">01</p>
+        <h3 class="step-title">ヒアリング & 設計</h3>
+        <p class="step-desc">課題の整理からワイヤーフレームまで。解決すべき問題を明確にしてから動きます。</p>
+      </div>
+      <div class="fade-in d1">
+        <p class="step-num">02</p>
+        <h3 class="step-title">プロトタイプ</h3>
+        <p class="step-desc">まず動くものを。2週間以内に試せるものを届け、フィードバックを素早く反映します。</p>
+      </div>
+      <div class="fade-in d2">
+        <p class="step-num">03</p>
+        <h3 class="step-title">納品 & 伴走</h3>
+        <p class="step-desc">リリース後の改善もお任せください。使われるプロダクトになるまでサポートします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ SERVICES ════ -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="services-header fade-in">
+        <h2 class="services-heading">Services &<br><em>Pricing</em></h2>
+        <p class="services-sub">まずはご相談ください。<br>要件に合わせてご提案します。</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">○</div>
+          <h3 class="service-name">Bubble 開発</h3>
+          <p class="service-desc">要件定義からリリースまで。MVP を素早く作り、フィードバックを反映しながら育てます。</p>
+          <p class="service-price">¥150,000 〜</p>
+        </div>
+        <div class="service-card fade-in d1">
+          <div class="service-icon">△</div>
+          <h3 class="service-name">AI 機能実装</h3>
+          <p class="service-desc">既存サービスへの Claude / Gemini 統合。チャット・要約・文書生成など幅広く対応。</p>
+          <p class="service-price">¥80,000 〜</p>
+        </div>
+        <div class="service-card fade-in d2">
+          <div class="service-icon">□</div>
+          <h3 class="service-name">自動化構築</h3>
+          <p class="service-desc">繰り返し業務を Zapier / Make で自動化。削減できる工数を数字でご提示します。</p>
+          <p class="service-price">¥50,000 〜</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ CONTACT ════ -->
+  <section class="contact" id="contact">
+    <div class="contact-bg">together</div>
+    <div class="contact-inner fade-in">
+      <p class="contact-eyebrow">Contact</p>
+      <h2 class="contact-heading">
+        Let's build<br>something <em>together</em>
+      </h2>
+      <p class="contact-sub">まずは気軽にご相談ください。3営業日以内にお返事します。</p>
+      <a href="mailto:hello@example.com" class="btn-outline-white">メッセージを送る</a>
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer>
+    <span>© Tomoya Kamiya</span>
+    <span>No-Code × AI Developer — Osaka, Japan</span>
+  </footer>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('drawer');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      drawer.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    });
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        drawer.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Scroll fade-in
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+    // Filter
+    function filterWorks(tool, btn) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-item').forEach(card => {
+        card.style.display = (tool === 'all' || card.dataset.tool === tool) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+
+</html>
